@@ -1,0 +1,111 @@
+@page "/"
+@inject InputStore Store
+
+<PageTitle>EV Calculator · Trip &amp; charging</PageTitle>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7z" /></svg></div>
+        <div><div class="brand-name">EV<span>Calculator</span></div><div class="brand-sub">TRIP &amp; CHARGING CALCULATOR</div></div>
+    </div>
+    <button type="button" class="reset-button" @onclick="ResetAsync" title="Put back the example values"><span aria-hidden="true">↻</span> Reset</button>
+</header>
+
+<section class="hero">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> ELECTRIC VEHICLE TOOL</div>
+    <h1>Know your drive.<br /><span>Plan your charge.</span></h1>
+    <p>Enter your battery, trip and charger details to estimate energy use and charging time. What you type is remembered in this browser for next time.</p>
+</section>
+
+@if (_ready)
+{
+    <section class="main-grid">
+        <div class="left-column">
+            <section class="panel">
+                <div class="panel-heading"><div class="heading-icon purple" aria-hidden="true">▣</div><div><h2>Vehicle &amp; battery</h2><p>Your battery's usable energy capacity</p></div></div>
+                <div class="field">
+                    <label for="capacity">Battery capacity <span>kWh</span></label>
+                    <div class="input-wrap"><input id="capacity" type="number" inputmode="decimal" min="0" step="0.1" @bind="In.Capacity" @bind:event="oninput" @bind:after="SaveAsync" /><span class="unit">kWh</span></div>
+                    <small>Use the usable battery capacity if known.</small>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading"><div class="heading-icon blue" aria-hidden="true">⌁</div><div><h2>Trip details</h2><p>Record the readings before and after your drive</p></div></div>
+                <div class="trip-labels"><span>START OF TRIP</span><span>END OF TRIP</span></div>
+                <div class="trip-fields">
+                    <div class="field"><label for="startOdo">Odometer</label><div class="input-wrap"><input id="startOdo" type="number" inputmode="numeric" min="0" step="1" @bind="In.StartOdo" @bind:event="oninput" @bind:after="SaveAsync" /><span class="unit">km</span></div></div>
+                    <div class="field"><label for="endOdo">Odometer</label><div class="input-wrap"><input id="endOdo" type="number" inputmode="numeric" min="0" step="1" @bind="In.EndOdo" @bind:event="oninput" @bind:after="SaveAsync" /><span class="unit">km</span></div></div>
+                    <div class="field"><label for="startSoc">Battery level</label><div class="input-wrap"><input id="startSoc" type="number" inputmode="numeric" min="0" max="100" step="1" @bind="In.StartSoc" @bind:event="oninput" @bind:after="SaveAsync" /><span class="unit">%</span></div></div>
+                    <div class="field"><label for="endSoc">Battery level</label><div class="input-wrap"><input id="endSoc" type="number" inputmode="numeric" min="0" max="100" step="1" @bind="In.EndSoc" @bind:event="oninput" @bind:after="SaveAsync" /><span class="unit">%</span></div></div>
+                </div>
+                @if (Calc.TripProblem is { } problem)
+                {
+                    <div class="validation" role="status">ⓘ @problem</div>
+                }
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading"><div class="heading-icon amber" aria-hidden="true">ϟ</div><div><h2>Charger details</h2><p>Enter the power available at your charger</p></div></div>
+                <div class="field"><label for="charger">Charger power supply <span>kW</span></label><div class="input-wrap"><input id="charger" type="number" inputmode="decimal" min="0" step="0.1" @bind="In.Charger" @bind:event="oninput" @bind:after="SaveAsync" /><span class="unit">kW</span></div><small>Charging time uses this power as a constant rate.</small></div>
+            </section>
+        </div>
+
+        <div class="right-column">
+            <section class="results-panel" aria-live="polite">
+                <div class="results-top"><div><div class="result-kicker">YOUR TRIP SUMMARY</div><h2>Drive results</h2></div><div class="result-mark" aria-hidden="true">⌁</div></div>
+                <div class="primary-result"><div class="result-label">↗ &nbsp;Distance driven</div><div class="big-number">@(Calc.DistanceValid ? F(Calc.Distance) : "—") <span>km</span></div></div>
+                <div class="result-stats">
+                    <div><span class="stat-label">Energy used</span><strong>@(Calc.TripValid ? F(Calc.EnergyUsed, 2) : "—") <small>kWh</small></strong></div>
+                    <div><span class="stat-label">Average efficiency</span><strong>@(Calc.TripValid && Calc.EnergyUsed > 0 ? F(Calc.Efficiency, 2) : "—") <small>km/kWh</small></strong></div>
+                </div>
+                <div class="soc-track">
+                    <div class="soc-caption"><span>Battery used</span><strong>@(Calc.SocValid ? F(Calc.SocUsed, 0) : "—")%</strong></div>
+                    <div class="track"><div class="track-fill" style="width:@((Calc.SocValid ? Calc.SocUsed : 0).ToString("0.##", CultureInfo.InvariantCulture))%"></div></div>
+                    <div class="soc-ends"><span>@F(Calc.StartSoc, 0)% start</span><span>@F(Calc.EndSoc, 0)% remaining</span></div>
+                </div>
+            </section>
+
+            <section class="charging-panel" aria-live="polite">
+                <div class="charging-heading"><div class="heading-icon green" aria-hidden="true">ϟ</div><div><h2>Recharge estimate</h2><p>From your end-of-trip battery level</p></div></div>
+                @if (!Calc.ChargerValid)
+                {
+                    <div class="validation" role="status">ⓘ Enter charger power greater than zero to calculate time.</div>
+                }
+                <div class="charge-targets">
+                    @foreach (var target in Targets)
+                    {
+                        <div class="charge-card">
+                            <div class="target-line"><span class="target-bullet @(target == 100 ? "full" : "eighty")"></span><span>Charge to</span></div>
+                            <div class="target-percent">@target<span>%</span></div>
+                            <div class="charge-energy">@F(Calc.EnergyTo(target), 2) kWh <span>needed</span></div>
+                            <div class="charge-time">◷ &nbsp;@(Calc.ChargerValid ? TripCalculator.FormatDuration(Calc.HoursTo(target)) : "—")</div>
+                            <div class="target-note">@(Calc.EndSoc >= target ? $"Already at or above {target}%" : "Estimated charging time")</div>
+                        </div>
+                    }
+                </div>
+                <div class="charge-note">ⓘ <span>Estimates assume a constant charging rate. Real charging times vary with temperature, losses and the vehicle's charging curve.</span></div>
+            </section>
+        </div>
+    </section>
+}
+
+@code {
+    private static readonly int[] Targets = [80, 100];
+    private bool _ready;
+
+    private TripInputs In => Store.Current;
+    private TripCalculator Calc => new(Store.Current);
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Store.EnsureLoadedAsync();
+        _ready = true;
+    }
+
+    private Task SaveAsync() => Store.SaveAsync();
+
+    private Task ResetAsync() => Store.ResetAsync();
+
+    private static string F(double value, int digits = 1) => value.ToString($"N{digits}", CultureInfo.CurrentCulture);
+}

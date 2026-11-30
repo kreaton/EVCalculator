@@ -1,0 +1,11 @@
+<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+    </Found>
+    <NotFound>
+        <PageTitle>Not found · EV Calculator</PageTitle>
+        <LayoutView Layout="@typeof(MainLayout)">
+            <section class="not-found"><h1>Page not found</h1><a href="">Back to the calculator</a></section>
+        </LayoutView>
+    </NotFound>
+</Router>

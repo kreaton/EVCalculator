@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/.github/" />
+  <Folder Name="/.github/workflows/">
+    <File Path=".github/workflows/deploy.yml" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/EVCalculator/EVCalculator.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EVCalculator.Tests/EVCalculator.Tests.csproj" />
+  </Folder>
+</Solution>
