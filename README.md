@@ -8,9 +8,9 @@
 
 ⭐ If EV Calculator helps you plan your driving and charging, [star it on GitHub](https://github.com/kreaton/EVCalculator). It's free, made by one developer, and stars are how other people find it.
 
-![EV Calculator: trip inputs and drive results](images/banner.png)
+![EV Calculator: current battery level, charger and capacity, with the time to charge to 80 % and 100 %](images/banner.png)
 
-**Work out how far you drove, how much energy it took, your km/kWh, and how long it takes to charge back to 80 % and 100 %.**
+**Key in your battery level and see how long it takes to charge to 80 % and 100 %. Log a trip to work out how far you drove, how much energy it took and your km/kWh.**
 
 ▶️ **Try it:** <https://kreaton.github.io/EVCalculator/>
 
@@ -18,12 +18,14 @@ It is a Blazor WebAssembly app (.NET 10) that runs entirely in the browser, with
 
 ## What's in it
 
+<img src="images/phone.png" alt="EV Calculator on a phone: battery level, charger and capacity, with both charging times on one screen" width="260" align="right" />
+
 - **Charge now** (top of the page): your current battery level, charger power in kW and usable battery capacity in kWh.
 - **Recharge estimate**: charging time and energy needed to reach 80 % and 100 % from the current level.
 - **Trip efficiency** (further down): odometer and battery level at the start and end of a trip, giving distance driven, energy used, average efficiency in km/kWh and a bar for the battery used. The end-of-trip level is the same value as the current battery level.
 - Everything updates as you type, with warnings for readings that don't add up (odometer going backwards, battery level rising, zero capacity or charger power).
 - **Reset** puts back the example values.
-- Works on phone, tablet and PC, and can be added to the home screen.
+- Works on phone, tablet and PC, and can be added to the home screen. On a phone the charging inputs and both charging times fit on one screen.
 
 ### How it calculates
 
@@ -62,6 +64,7 @@ art/icon.svg         Source of the app icon
 tools/
   make-icons.ps1     Renders the PNG icons from art/icon.svg
   make-banner.ps1    Takes the README banner (images/banner.png) from the running app
+  make-phone.mjs     Takes the README phone shot (images/phone.png) from the running app
 ```
 
 ## Running locally
@@ -90,13 +93,14 @@ Pushing to `main` runs the tests, builds the app and deploys it to GitHub Pages 
 
 Pages serves the app from `/EVCalculator/`, so the workflow rewrites `<base href="/" />` in `index.html` to match.
 
-## Icons and banner
+## Icons and screenshots
 
-Both are made with Windows PowerShell and headless Edge:
+They are made with headless Edge. The phone shot uses Node (22 or later, no packages), because headless Edge will not open a window as narrow as a phone:
 
 ```bash
 powershell -File tools/make-icons.ps1
 powershell -File tools/make-banner.ps1   # with the app running on localhost:5124
+node tools/make-phone.mjs                # with the app running on localhost:5124
 ```
 
 ## Changelog

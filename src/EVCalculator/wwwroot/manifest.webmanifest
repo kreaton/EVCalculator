@@ -1,7 +1,7 @@
 {
   "name": "EV Calculator",
   "short_name": "EV Calc",
-  "description": "EV trip energy use, efficiency and charging time to 80 % and 100 %.",
+  "description": "Charging time to 80 % and 100 % from your battery level, plus trip energy use and efficiency.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
