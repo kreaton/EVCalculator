@@ -18,10 +18,9 @@ It is a Blazor WebAssembly app (.NET 10) that runs entirely in the browser, with
 
 ## What's in it
 
-- **Vehicle & battery**: usable battery capacity in kWh.
-- **Trip details**: odometer and battery level (state of charge) at the start and end of the trip.
-- **Drive results**: distance driven, energy used, average efficiency in km/kWh and a bar for the battery used.
-- **Recharge estimate**: energy needed and charging time to 80 % and to 100 % at the charger power you enter.
+- **Charge now** (top of the page): your current battery level, charger power in kW and usable battery capacity in kWh.
+- **Recharge estimate**: charging time and energy needed to reach 80 % and 100 % from the current level.
+- **Trip efficiency** (further down): odometer and battery level at the start and end of a trip, giving distance driven, energy used, average efficiency in km/kWh and a bar for the battery used. The end-of-trip level is the same value as the current battery level.
 - Everything updates as you type, with warnings for readings that don't add up (odometer going backwards, battery level rising, zero capacity or charger power).
 - **Reset** puts back the example values.
 - Works on phone, tablet and PC, and can be added to the home screen.
