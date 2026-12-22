@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/kreaton/EVCalculator?style=flat&logo=github&color=yellow)](https://github.com/kreaton/EVCalculator/stargazers)
 
-⭐ If EV Calculator helps you plan your driving and charging, [star it on GitHub](https://github.com/kreaton/EVCalculator). It's free, made by one developer, and stars are how other people find it.
+⭐ If EV Calculator helps you plan your driving and charging, [star it on GitHub](https://github.com/kreaton/EVCalculator). It's free, made by one developer, and stars are how other people find it. I'd also be grateful if you [buy me a coffee ☕](https://www.buymeacoffee.com/phejndorf) to show your appreciation.
 
 ![EV Calculator: current battery level, charger and capacity, with the time to charge to 80 % and 100 %](images/banner.png)
 
